@@ -4,8 +4,6 @@ button{cursor:pointer;font:inherit;color:inherit;background:none;padding:0;borde
 button:focus-visible{outline:2px solid #0466ee;outline-offset:-4px;border-radius:8px}
 img{display:block;width:100%;pointer-events:none;user-select:none}
 .stage{height:100dvh;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 53% 0%,white 0%,#f2f7ff 39%,transparent 80%),linear-gradient(130deg,#e4eaff,#cddfff 55%,#d5f4ff);position:relative}
-.waves{position:absolute;z-index:-1;width:125%;height:110%;stroke:#7d9ce0;stroke-width:.9;opacity:.27;fill:none;animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(6%,-7%) scaleY(1.18)}}
 .intro{width:min(38vw,390px);aspect-ratio:1;position:relative;display:grid;place-items:center}
 .word{width:56%;mix-blend-mode:multiply;animation:appear .9s both}
 .orbit{position:absolute;inset:0;border-radius:50%;border:1px solid #6693d959;animation:appear .8s .43s both,turn 15s infinite linear}
@@ -56,4 +54,44 @@ nav button{z-index:1;width:18.3%}
 .intro{width:71vw}.device{width:100vw;height:100dvh;display:flex;flex-direction:column}.device:before{display:none}.display{position:relative;flex:1;inset:auto;border-radius:0}.mobileEnd{position:static;background:white;padding:4px 0 8px;font-size:12px}
 .stage:has(.device){background:white}.scroll{padding-bottom:4px}
 }
+/* The account orbit echoes the opening animation. */
+.stage{background:#080f21}
+.sky,.aurora,.halo,.halo span{position:absolute;pointer-events:none}
+.sky{inset:0;z-index:-1;overflow:hidden;background:linear-gradient(130deg,#0c1a30,#0b1225 65%,#111b33)}
+.aurora{inset:-35%;background:radial-gradient(ellipse 26% 43% at 54% 52%,#2563eb61,transparent),radial-gradient(ellipse 38% 35% at 10% 25%,#0c93de4a,transparent),radial-gradient(ellipse 32% 38% at 80% 84%,#453ec847,transparent);animation:glide 13s ease-in-out infinite alternate}
+@keyframes glide{to{transform:translate(-5%,2%) rotate(16deg) scale(1.15)}}
+.halo{width:112vw;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg) scaleY(.37);opacity:.6}
+.halo span{inset:calc(6% + 5% * var(--index));border:1.5px solid #81adff27;border-radius:50%;animation:turn 60s linear infinite;animation-delay:calc(-18s * var(--index))}
+.halo i{background:#9bcaff;box-shadow:0 0 12px #b1bfff;position:absolute;left:50%;top:-6px;width:5px;height:12px;border-radius:50%}
+.phase-intro{background:#f5f9ff}.phase-intro .sky{opacity:.05}
+.phase-splash .sky{animation:appear .7s both}
+.phase-splash{animation:backdrop .7s both}
+@keyframes backdrop{from{background:#f5f9ff}}
+.word{animation:appear .85s both;mix-blend-mode:multiply}
+.notes{color:#fff}.notes p{color:#c9d6ef}.notes svg{color:#96bbff}.end{color:#ff9094}
+.replay{position:absolute;right:3vw;top:4vh;display:flex;gap:8px;align-items:center;border:1px solid #ffffff30;padding:8px 15px;border-radius:40px;color:#e5efff;background:#ffffff06;font-size:13px;animation:appear .5s both}
+.replay:hover{background:#ffffff18}
+.restart{position:absolute;left:3%;top:50%;width:33%;height:47%}
+.splash{position:absolute;inset:0;overflow:hidden;background:white}
+.splash img{position:absolute;inset:0;object-fit:fill}
+.splash-mark{clip-path:inset(17% 80% 68% 0);animation:mark-in .85s .47s cubic-bezier(.16,1,.3,1) both}
+.splash-type{clip-path:inset(17% 0 68% 20%);animation:type-in .75s .75s ease-out both}
+.splash-card{clip-path:inset(33% 0 0);transform-origin:bottom right;animation:card-in 1.65s .6s cubic-bezier(.18,.85,.2,1) both}
+.splash:after{content:"";position:absolute;inset:34% -50% 0;background:linear-gradient(116deg,transparent 38%,#ffffff4a 50%,transparent 62%);animation:shine 1.45s 1.3s both}
+@keyframes mark-in{from{opacity:0;transform:translate(-4%,3%) rotate(-5deg)}}
+@keyframes type-in{from{opacity:0;transform:translateX(6%)}}
+@keyframes card-in{from{transform:translate(24%,55%) rotate(13deg) scale(1.12);opacity:.15}}
+@keyframes shine{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+.display{view-transition-name:phone}
+::view-transition-group(root),::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(phone){animation:leave .28s ease both}
+::view-transition-new(phone){animation:arrive .32s cubic-bezier(.2,.75,.22,1) both}
+::view-transition-image-pair(phone){border-radius:5.35dvh;overflow:hidden}
+:root{--distance:6%}
+:root[data-direction=back]{--distance:-6%}
+:root[data-direction=tab]{--distance:0%}
+@keyframes leave{to{transform:translateX(calc(-.65 * var(--distance)));opacity:0}}
+@keyframes arrive{from{transform:translateX(var(--distance));opacity:0}}
+@media(max-width:600px) and (orientation:portrait){.replay{display:none}::view-transition-image-pair(phone){border-radius:0}.sky{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}

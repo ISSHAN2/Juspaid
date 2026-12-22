@@ -8,9 +8,12 @@ export function Intro({skip}){
  </button>
 }
 export function Waves(){
- return <svg className="waves" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
-  {Array.from({length:36},(_,i)=><path key={i} d={`M-300 ${460+i*11} C160 ${1100-i*8} 300 ${220+i*12} 860 ${590+i*5} S1500 ${140+i*16} 1950 ${450+i*10}`}/>)}
- </svg>
+ return <div className="sky" aria-hidden="true">
+  <div className="aurora"/>
+  <div className="halo">
+   {[0,1,2].map(i=><span key={i} style={{'--index':i}}><i/></span>)}
+  </div>
+ </div>
 }
 export function Notes({id,back,home}){
  const [title,detail,y=445]=descriptions[id]
