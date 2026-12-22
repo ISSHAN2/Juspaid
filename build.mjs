@@ -2,7 +2,7 @@ import {build,context} from 'esbuild'
 import {cpSync,rmSync} from 'node:fs'
 rmSync('dist',{recursive:true,force:true})
 cpSync('public','dist',{recursive:true})
-const options={external:['/nav.png'],entryPoints:['src/main.jsx'],bundle:true,format:'esm',outfile:'dist/main.js',minify:true,define:{'process.env.NODE_ENV':'"production"'}}
+const options={loader:{'.woff2':'file'},external:['/nav.png'],entryPoints:['src/main.jsx'],bundle:true,format:'esm',outfile:'dist/main.js',minify:true,define:{'process.env.NODE_ENV':'"production"'}}
 if(process.argv.includes('--serve')){
  const dev=await context(options)
  await dev.watch()

@@ -1,0 +1,294 @@
+.live,
+.choices {
+  position: absolute;
+  left: 4.975%;
+  width: 90.05%;
+  background: white;
+  font:
+    3.4cqw/1.45 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.11cqw;
+  color: #0b1323;
+}
+.live b,
+.live h3 {
+  font-weight: 600;
+}
+.live small,
+.live p,
+.panel {
+  color: #53617b;
+}
+.live small {
+  font-size: 3cqw;
+}
+.live p {
+  margin: 1cqw 0;
+}
+.live h3 {
+  font-size: 4cqw;
+  margin: 1cqw 0;
+  color: #0b1323;
+}
+.flex,
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tabs {
+  background: #f2f5fa;
+  padding: 1cqw;
+  border-radius: 3cqw;
+  height: 10cqw;
+  margin: 2cqw 0;
+  color: #465570;
+}
+.tabs button {
+  flex: 1;
+  font-size: 3.15cqw;
+  height: 100%;
+  border-radius: 2cqw;
+  letter-spacing: inherit;
+}
+.tabs button[aria-pressed="true"] {
+  background: white;
+  color: #0055ed;
+}
+.portfolio {
+  top: 41cqw;
+  height: 72cqw;
+}
+.price {
+  font-size: 8cqw;
+  font-weight: 610;
+  letter-spacing: -0.45cqw;
+  margin: 0.8cqw 0;
+}
+.gain {
+  color: #00815a;
+}
+.plot {
+  display: block;
+  width: 100%;
+  height: 29cqw;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.trace {
+  animation: draw 0.65s ease-out both;
+}
+@keyframes draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+.forecast {
+  top: 35cqw;
+  height: 160cqw;
+  padding-top: 2cqw;
+}
+.forecast .plot {
+  height: 34cqw;
+}
+.panel {
+  padding: 3.5cqw;
+  border: 1px solid #e2e8f1;
+  border-radius: 4cqw;
+  margin: 3cqw 0;
+  background: linear-gradient(white, #f6f8fd);
+}
+.panel strong {
+  color: #075eed;
+}
+.panel b {
+  color: #101929;
+}
+.panel > div:last-child {
+  text-align: right;
+}
+.range {
+  display: block;
+  height: 11.6cqw;
+}
+.range input {
+  display: block;
+  margin: 0;
+  appearance: none;
+  width: 100%;
+  height: 6cqw;
+  cursor: pointer;
+  background: linear-gradient(
+      to right,
+      #126aff var(--filled),
+      #e6eefa var(--filled)
+    )
+    center/100% 1.7cqw no-repeat;
+}
+.range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 2cqw;
+  height: 2cqw;
+  border-radius: 50%;
+  background: #126aff;
+}
+.range input:active::-webkit-slider-thumb {
+  transform: scale(2);
+}
+.cta {
+  display: block;
+  background: linear-gradient(170deg, #167fff, #0043cb);
+  color: white;
+  height: 11cqw;
+  border-radius: 9cqw;
+  width: 100%;
+  font-weight: 560;
+  margin-top: 3.5cqw;
+  letter-spacing: inherit;
+}
+.soft {
+  color: #0553df;
+  background: #edf4ff;
+}
+.date {
+  top: 61cqw;
+  height: 123cqw;
+}
+.lines .flex {
+  height: 7cqw;
+  border-bottom: 1px solid #edf0f6;
+}
+.lines {
+  background: white;
+}
+.allocation {
+  top: 114cqw;
+  height: 82cqw;
+}
+.allocation .range {
+  height: 25cqw;
+}
+.allocation .range .flex {
+  display: block;
+  font-size: 4.8cqw;
+  font-weight: 600;
+  letter-spacing: -0.22cqw;
+}
+.allocation .range b {
+  display: block;
+  font-size: 8cqw;
+  margin: 1cqw 0;
+}
+.linked {
+  top: 60cqw;
+  height: 16cqw;
+  font-size: 5cqw;
+}
+.linked b {
+  font-size: 8cqw;
+}
+.linked > div + div {
+  height: 1.8cqw;
+  background: #126aff;
+  border-radius: 2cqw;
+}
+.fund {
+  top: 153cqw;
+  left: 72%;
+  width: 23%;
+  text-align: right;
+  font-weight: 600;
+  height: 5cqw;
+}
+.choices {
+  top: 118.6cqw;
+  height: 43cqw;
+  background: none;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+}
+.choices button {
+  text-align: right;
+  padding-right: 9cqw;
+}
+.choices span {
+  display: inline-block;
+  background: white;
+  width: 5cqw;
+  height: 5cqw;
+  font-weight: 700;
+}
+.offer {
+  top: 162.5cqw;
+  height: 26cqw;
+  padding-top: 1cqw;
+}
+.offer .flex {
+  height: 7cqw;
+  border-bottom: 1px solid #edf0f6;
+}
+button:active {
+  filter: brightness(0.94);
+}
+.art > button:active,
+.choices button:active,
+nav button:active {
+  background: #156cff0d;
+  border-radius: 3cqw;
+}
+.live {
+  pointer-events: none;
+}
+.live button,
+.live input,
+.live svg {
+  pointer-events: auto;
+}
+.summary {
+  left: 30%;
+  width: 61%;
+  height: 16cqw;
+}
+.summary .flex {
+  font-weight: 600;
+  font-size: 3.7cqw;
+}
+.summary > div + small + div {
+  height: 1.7cqw;
+  border-radius: 2cqw;
+  background: #126aff;
+  margin-top: 1.6cqw;
+}
+.combined {
+  top: 55cqw;
+  font-size: 8cqw;
+  font-weight: 600;
+  letter-spacing: -0.4cqw;
+}
+.newplan {
+  top: 104cqw;
+  left: 8%;
+  width: 84%;
+  height: 17cqw;
+  color: #506078;
+  background: #f9faff;
+}
+.remaining {
+  top: 41cqw;
+  left: 23%;
+  width: 60%;
+  color: #506078;
+  font-size: 3cqw;
+}
+.portfolio,
+.forecast,
+.date,
+.allocation,
+.offer {
+  pointer-events: auto;
+}

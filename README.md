@@ -13,7 +13,7 @@ Replay the opening with the desktop replay control, the R key or the Home wordma
 - The opening animation and responsive phone presentation live in src/Presentation.jsx and src/style.css.
 - Screen routing, history, story controls, active tab colour and scroll restoration live in src/main.jsx.
 - src/flow.js maps design-space regions to destinations and holds the desktop notes.
-- Artwork lives in public/screens as numbered WebP exports at 2×. Home combines two frames with a sticky header and fixed navigation. The second image starts below its duplicate header.
-- Screens 01–12 and 23 use the revised Figma exports. Screens 13–22 and 24–26 currently use re-rendered interim artwork pending final exports.
+- Artwork lives in public/screens as numbered WebP exports at 3×. Home combines two frames with a sticky header and fixed navigation. The second image starts below its duplicate header.
+- All 26 frames come from the final Figma export. React handles chart scrubbing, forecast calculations, offer selection, trip planning and fund allocation. Changes are local to this prototype.
 
 This is a design prototype. Only the demonstrated paths are connected. No payments, mandates, alerts, trading or account access take place. Quotes, accounts and recommendations are illustrative.
