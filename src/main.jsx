@@ -212,9 +212,7 @@ function App() {
       return;
     }
     if (id === 2) saved.current = scroll.current.scrollTop;
-    if (target === 2) sessionStorage.removeItem("allocation");
-    sessionStorage.removeItem("solar");
-    saved.current = 0;
+    if (target === 2) saved.current = 0;
     if (story && target >= 4 && target <= 6)
       history.replaceState({ id: target }, "");
     else history.pushState({ id: target }, "");

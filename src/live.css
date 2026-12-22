@@ -186,7 +186,7 @@
 }
 .linked {
   top: 60cqw;
-  height: 16cqw;
+  height: 17cqw;
   font-size: 5cqw;
 }
 .linked b {
@@ -198,12 +198,12 @@
   border-radius: 2cqw;
 }
 .fund {
-  top: 153cqw;
+  top: 154.8cqw;
   left: 72%;
   width: 23%;
   text-align: right;
   font-weight: 600;
-  height: 5cqw;
+  height: 6cqw;
 }
 .choices {
   top: 118.6cqw;
