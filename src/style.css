@@ -618,3 +618,12 @@ nav button {
     animation: none !important;
   }
 }
+.display:not([data-load="ready"]) > :not(.loadStatus){
+ visibility:hidden;
+}
+.display:not([data-load="ready"]) *:not(.loadStatus, .loadStatus *){
+ animation-play-state:paused!important;
+}
+.loadStatus{position:absolute;inset:0;display:grid;place-items:center;color:#075bdf;font-size:3.6cqw}
+.loadStatus span{animation:appear .2s .14s both}
+.loadStatus button{padding:4cqw;background:#edf4ff;border-radius:5cqw}

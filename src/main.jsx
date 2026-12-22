@@ -1,3 +1,4 @@
+import { useScreen, useNext } from "./loading";
 import Controls from "./Controls";
 import React, { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { flushSync } from "react-dom";
@@ -13,7 +14,7 @@ function Navigation({ id, go }) {
   const canvas = useRef(null);
   useLayoutEffect(() => {
     const ctx = canvas.current.getContext("2d");
-    const img = new Image();
+    const img = canvas.current.parentNode.querySelector("img");
     img.onload = () => {
       ctx.drawImage(img, 0, 0);
       // Recolour the existing tab glyphs without changing their stroke weights.
@@ -38,11 +39,12 @@ function Navigation({ id, go }) {
       });
       ctx.putImageData(pixels, 0, 0);
     };
-    img.src = "nav.png";
+    if (img.complete && img.naturalWidth) img.onload();
     return () => (img.onload = null);
   }, [id]);
   return (
     <nav>
+      <img hidden style={{ display: "none" }} src="nav.png" alt="" />
       <canvas width="804" height="172" ref={canvas} />
       {tabs.map((t, i) => (
         <button
@@ -163,6 +165,9 @@ function App() {
     }
     document.startViewTransition(() => flushSync(() => setId(next)));
   }
+  const screenKey = phase === "app" ? id : phase;
+  const { ref, status, state } = useScreen(screenKey);
+  useNext(screenKey, state);
   const story = id >= 4 && id <= 6;
   const visible = phase === "splash" ? 1 : id === 2 && lower ? 3 : id;
   useEffect(() => {
@@ -178,28 +183,19 @@ function App() {
     };
     window.addEventListener("popstate", change);
     window.addEventListener("keydown", key);
-    const preload = setTimeout(
-      () =>
-        Object.keys(descriptions).forEach((n) => {
-          let img = new Image();
-          img.src = src(n);
-        }),
-      1200,
-    );
     return () => {
-      clearTimeout(preload);
       window.removeEventListener("popstate", change);
       window.removeEventListener("keydown", key);
     };
   }, []);
   useEffect(() => {
-    if (phase === "app") return;
+    if (phase === "app" || (phase === "splash" && state !== "ready")) return;
     const timer = setTimeout(
       () => setPhase(phase === "intro" ? "splash" : "app"),
       phase === "intro" ? 3500 : 3050,
     );
     return () => clearTimeout(timer);
-  }, [phase]);
+  }, [phase, state]);
   useLayoutEffect(() => {
     if (scroll.current) {
       scroll.current.scrollTop = id === 2 ? saved.current : 0;
@@ -244,7 +240,8 @@ function App() {
         <Intro skip={() => setPhase("splash")} />
       ) : (
         <div className="device">
-          <div className="display">
+          <div className="display" ref={ref} data-load={state}>
+            {status}
             {phase === "splash" ? (
               <Splash open={() => setPhase("app")} />
             ) : story ? (
