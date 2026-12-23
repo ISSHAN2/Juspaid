@@ -10,7 +10,7 @@ function decode(image, signal) {
       error ? reject(error) : resolve();
     };
     const abort = () => done(Error("cancelled"));
-    const timer = setTimeout(() => done(Error("timeout")), 12000);
+    const timer = setTimeout(() => done(Error("timeout")), 6500);
     signal.addEventListener("abort", abort, { once: true });
     image.decode().then(() => done(), done);
   });
@@ -20,7 +20,7 @@ async function ensure(image, signal, round) {
   const url = new URL(image.src);
   for (let attempt = 0; attempt < 3; attempt++) {
     if (signal.aborted) return;
-    if (attempt || round) {
+    if (attempt || (round && !image.naturalWidth)) {
       url.searchParams.set("retry", round * 3 + attempt);
       image.src = url.href;
     }
@@ -73,7 +73,7 @@ export function useNext(key, state) {
     if (state !== "ready" || navigator.connection?.saveData) return;
     const next =
       {
-        2: [4, 7],
+        2: [4, 7, 9, 12, 21],
         4: [5],
         5: [6],
         7: [8],
@@ -90,7 +90,7 @@ export function useNext(key, state) {
         next.forEach((id) => {
           const image = new Image();
           image.fetchPriority = "low";
-          image.src = "screens/" + id + ".webp";
+          image.src = "screens/" + id + ".webp?v=2";
         }),
       400,
     );

@@ -7,7 +7,7 @@ import { flow, active, tabs, descriptions, endScreens } from "./flow";
 import { Intro, Waves, Notes } from "./Presentation";
 import "./style.css";
 
-const src = (id) => "screens/" + id + ".webp";
+const src = (id) => "screens/" + id + ".webp?v=2";
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const names = ["Home", "Pay", "Jus AI", "Wealth", "Activity"];
 function Navigation({ id, go }) {
@@ -143,7 +143,7 @@ function Splash({ open }) {
   );
 }
 function App() {
-  const [phase, setPhase] = useState(motion.matches ? "app" : "intro");
+  const [phase, setPhase] = useState(motion.matches || sessionStorage.jusOpened ? "app" : "intro");
   const [id, setId] = useState(2),
     [lower, lowerSet] = useState(false);
   const scroll = useRef(null),
@@ -169,6 +169,7 @@ function App() {
   const { ref, status, state } = useScreen(screenKey);
   useNext(screenKey, state);
   const story = id >= 4 && id <= 6;
+  useEffect(()=>{ if(phase==="app" && state==="ready") sessionStorage.jusOpened="1" },[phase,state]);
   const visible = phase === "splash" ? 1 : id === 2 && lower ? 3 : id;
   useEffect(() => {
     history.replaceState({ id: 2 }, "");
@@ -192,7 +193,7 @@ function App() {
     if (phase === "app" || (phase === "splash" && state !== "ready")) return;
     const timer = setTimeout(
       () => setPhase(phase === "intro" ? "splash" : "app"),
-      phase === "intro" ? 3500 : 3050,
+      phase === "intro" ? 1450 : 1350,
     );
     return () => clearTimeout(timer);
   }, [phase, state]);
