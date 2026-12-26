@@ -6,7 +6,7 @@ A React walkthrough of a personal-finance concept by Ishan Dwivedi. Explore a po
 
 Use Node 22 or newer. Run `npm ci` and `npm run dev`, then open http://127.0.0.1:4173. Run `npm run build` to generate the static site in dist.
 
-Replay the opening with the desktop replay control, the R key or the Home wordmark.
+The app opens directly to Home so the submitted link is immediately usable. Replay the opening with the desktop replay control, the R key or the Home wordmark.
 
 ## Design and interaction
 

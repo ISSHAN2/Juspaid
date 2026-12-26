@@ -10,7 +10,7 @@ function decode(image, signal) {
       error ? reject(error) : resolve();
     };
     const abort = () => done(Error("cancelled"));
-    const timer = setTimeout(() => done(Error("timeout")), 6500);
+    const timer = setTimeout(() => done(Error("timeout")), 12000);
     signal.addEventListener("abort", abort, { once: true });
     image.decode().then(() => done(), done);
   });
@@ -28,7 +28,7 @@ async function ensure(image, signal, round) {
       await decode(image, signal);
       return;
     } catch (error) {
-      if (attempt === 2) throw error;
+      if (attempt === 2 || error.message === "timeout" || signal.aborted) throw error;
     }
   }
 }
@@ -40,7 +40,11 @@ export function useScreen(key) {
   useLayoutEffect(() => {
     if (!ref.current) return;
     const controller = new AbortController();
-    const images = Array.from(ref.current.querySelectorAll("img"));
+    const root = ref.current;
+    const images = Array.from(root.querySelectorAll("img")).filter(
+      (image) => !image.hasAttribute("data-noncritical") &&
+        (!image.closest("[data-deferred]") || image.closest("[data-deferred]") === root),
+    );
     set(
       images.every((i) => i.complete && i.naturalWidth) ? "ready" : "loading",
     );
@@ -73,7 +77,7 @@ export function useNext(key, state) {
     if (state !== "ready" || navigator.connection?.saveData) return;
     const next =
       {
-        2: [4, 7, 9, 12, 21],
+        2: [4, 7],
         4: [5],
         5: [6],
         7: [8],
@@ -92,7 +96,7 @@ export function useNext(key, state) {
           image.fetchPriority = "low";
           image.src = "screens/" + id + ".webp?v=2";
         }),
-      400,
+      1200,
     );
     return () => clearTimeout(timer);
   }, [key, state]);

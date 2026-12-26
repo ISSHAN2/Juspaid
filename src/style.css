@@ -618,12 +618,23 @@ nav button {
     animation: none !important;
   }
 }
-.display:not([data-load="ready"]) > :not(.loadStatus){
+.display:not([data-load="ready"]) > :not(.loadStatus, nav){
  visibility:hidden;
 }
 .display:not([data-load="ready"]) *:not(.loadStatus, .loadStatus *){
  animation-play-state:paused!important;
 }
 .loadStatus{position:absolute;inset:0;display:grid;place-items:center;color:#075bdf;font-size:3.6cqw}
+.display:has(nav) > .loadStatus { bottom: 21.4cqw; }
 .loadStatus span{animation:appear .2s .14s both}
 .loadStatus button{padding:4cqw;background:#edf4ff;border-radius:5cqw}
+
+/* Home is the default entry point; the cinematic replay retains its animation. */
+.phase-app .device { animation: none; }
+.phase-app .scroll { animation: none; }
+.deferred-art { position: relative; }
+.deferred-art:not([data-load="ready"]) > .art { visibility: hidden; }
+.deferred-art > .loadStatus { inset: 0 0 auto; height: min(38cqw, 120px); }
+nav[data-nav-ready="false"] { background: #f9fafd; }
+.nav-fallback { font-size: 2.8cqw; color: #4c5b78; }
+nav [aria-current="page"] .nav-fallback { color: #064cdc; font-weight: 600; }

@@ -12,6 +12,7 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const names = ["Home", "Pay", "Jus AI", "Wealth", "Activity"];
 function Navigation({ id, go }) {
   const canvas = useRef(null);
+  const [navReady, setNavReady] = useState(false);
   useLayoutEffect(() => {
     const ctx = canvas.current.getContext("2d");
     const img = canvas.current.parentNode.querySelector("img");
@@ -38,13 +39,14 @@ function Navigation({ id, go }) {
           }
       });
       ctx.putImageData(pixels, 0, 0);
+      setNavReady(true);
     };
     if (img.complete && img.naturalWidth) img.onload();
     return () => (img.onload = null);
   }, [id]);
   return (
-    <nav>
-      <img hidden style={{ display: "none" }} src="nav.png" alt="" />
+    <nav data-nav-ready={navReady}>
+      <img data-noncritical hidden style={{ display: "none" }} src="nav.png" alt="" />
       <canvas width="804" height="172" ref={canvas} />
       {tabs.map((t, i) => (
         <button
@@ -52,12 +54,12 @@ function Navigation({ id, go }) {
           aria-current={active(id) === t ? "page" : undefined}
           key={t}
           onClick={() => go(t)}
-        />
+        >{!navReady && <span className="nav-fallback">{names[i]}</span>}</button>
       ))}
     </nav>
   );
 }
-function Art({ id, go, back, from = 0, to = 788 }) {
+function Art({ id, go, back, from = 0, to = 788, deferred = false }) {
   const zones = (flow[id] || []).filter((a) => a[2] >= from && a[2] < to);
   const region = ([dest, x, y, w, h], i) => (
     <button
@@ -76,6 +78,7 @@ function Art({ id, go, back, from = 0, to = 788 }) {
     <div className="art" style={{ height: (to - from) / 4.02 + "cqw" }}>
       <img
         draggable="false"
+        fetchPriority={deferred ? "low" : "high"}
         src={src(id)}
         alt={descriptions[id][0]}
         style={{ top: -from / 4.02 + "cqw" }}
@@ -84,6 +87,17 @@ function Art({ id, go, back, from = 0, to = 788 }) {
       <Controls id={id} go={go} from={from} />
       {![2, 3, 7, 9, 12, 13, 17, 20, 21].includes(id) &&
         region([-1, 0, 43, 65, 85], "back")}
+    </div>
+  );
+}
+// The second home frame has its own loading boundary: it must never block
+// the visible home screen, navigation, or recovery of another image.
+function DeferredHome({ go, back }) {
+  const { ref, status, state } = useScreen("home-lower");
+  return (
+    <div className="deferred-art" ref={ref} data-deferred data-load={state}>
+      <Art id={3} from={110} to={786} go={go} back={back} deferred />
+      {status}
     </div>
   );
 }
@@ -143,7 +157,8 @@ function Splash({ open }) {
   );
 }
 function App() {
-  const [phase, setPhase] = useState(motion.matches || sessionStorage.jusOpened ? "app" : "intro");
+  // Open the interactive prototype immediately. The full cinematic opening is still replayable.
+  const [phase, setPhase] = useState("app");
   const [id, setId] = useState(2),
     [lower, lowerSet] = useState(false);
   const scroll = useRef(null),
@@ -169,7 +184,6 @@ function App() {
   const { ref, status, state } = useScreen(screenKey);
   useNext(screenKey, state);
   const story = id >= 4 && id <= 6;
-  useEffect(()=>{ if(phase==="app" && state==="ready") sessionStorage.jusOpened="1" },[phase,state]);
   const visible = phase === "splash" ? 1 : id === 2 && lower ? 3 : id;
   useEffect(() => {
     history.replaceState({ id: 2 }, "");
@@ -190,13 +204,13 @@ function App() {
     };
   }, []);
   useEffect(() => {
-    if (phase === "app" || (phase === "splash" && state !== "ready")) return;
+    if (phase === "app") return;
     const timer = setTimeout(
       () => setPhase(phase === "intro" ? "splash" : "app"),
       phase === "intro" ? 1450 : 1350,
     );
     return () => clearTimeout(timer);
-  }, [phase, state]);
+  }, [phase]);
   useLayoutEffect(() => {
     if (scroll.current) {
       scroll.current.scrollTop = id === 2 ? saved.current : 0;
@@ -238,7 +252,7 @@ function App() {
         </button>
       )}
       {phase === "intro" ? (
-        <Intro skip={() => setPhase("splash")} />
+        <Intro skip={() => setPhase("app")} />
       ) : (
         <div className="device">
           <div className="display" ref={ref} data-load={state}>
@@ -268,7 +282,7 @@ function App() {
                         />
                       </div>
                       <Art id={2} from={127} to={742} go={go} back={back} />
-                      <Art id={3} from={110} to={786} go={go} back={back} />
+                      <DeferredHome go={go} back={back} />
                     </>
                   ) : (
                     <Art
